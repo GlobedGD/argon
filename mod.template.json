@@ -8,10 +8,14 @@
     },
     "id": "dankmeme.argon",
     "name": "Argon",
-    "version": "v2.0.0-beta.1",
+    "version": "v2.0.0",
     "developer": "dankmeme",
     "description": "Modern authentication API for Geometry Dash",
     "dependencies": {},
+    "links": {
+        "homepage": "https://argon.globed.dev",
+        "source": "https://github.com/globedGD/argon"
+    },
     "settings": {
         "action-buttons": {
             "type": "button",
