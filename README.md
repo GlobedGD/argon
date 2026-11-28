@@ -85,7 +85,7 @@ After the user has generated an authtoken via `startAuth`, they should send it t
 ```py
 import requests
 
-BASE_URL = "https://argon.globed.dev/v2"
+BASE_URL = "https://argon.globed.dev"
 
 def validate(token: str):
     # This function will validate the account ID and token that your user sent to your server.
