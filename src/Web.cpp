@@ -110,7 +110,7 @@ static const char* platformString() {
 
 
 std::string Client::getUserAgent() {
-    return fmt::format("argon/v{} ({}, Geode {}, GD {})",
+    return fmt::format("argon/{} ({}, Geode {}, GD {})",
             Mod::get()->getVersion(),
             platformString(),
             Loader::get()->getVersion(),
