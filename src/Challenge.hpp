@@ -110,7 +110,7 @@ static Future<AttemptResult> performAttempt(
     log::info("Solving challenge '{}'", usedType);
 
     progress(AuthProgress::SolvingChallenge);
-    auto solution = solveChallenge(s1data.secret);
+    auto solution = solveChallenge(s1data.challenge_value);
 
     auto submitResult = co_await submitSolution(client, s1data, solution);
     if (!submitResult) {
@@ -122,7 +122,7 @@ static Future<AttemptResult> performAttempt(
 
     progress(AuthProgress::VerifyingChallenge);
     while (true) {
-        auto s2res = co_await client.sendVerify(s1data.challenge_id, solution);
+        auto s2res = co_await client.sendVerify(s1data.challenge_id, solution, s1data.secret);
         if (!s2res) {
             co_return AttemptResult {
                 .result = Err(fmt::format("verify failed: {}", s2res.unwrapErr())),

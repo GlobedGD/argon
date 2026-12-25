@@ -1,3 +1,7 @@
+# 2.0.1
+
+* Fix security issue related to authentication
+
 # 2.0.0
 
 For Geometry Dash 2.209, Argon has been changed to be a *mod* instead of a plain C++ dependency, which simplifies updating by a lot. This update also redesigned the API, added more features like Discord linking and a website for managing your account.

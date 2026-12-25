@@ -131,26 +131,33 @@ struct LoginPayload {
     int account_id;
     std::string requesting_mod;
     std::vector<ChallengeType> supported_challenges;
+    bool supports_secret;
 };
 
 Future<ArgonApiResult<ChallengeResponse>> Client::sendLogin(std::span<const ChallengeType> supported) {
     LoginPayload payload {
         m_account.accountId,
         formatReqMod(m_reqMod),
-        std::vector<ChallengeType>{supported.begin(), supported.end()}
+        std::vector<ChallengeType>{supported.begin(), supported.end()},
+        true
     };
 
-    co_return co_await this->sendArgonRequest<ChallengeResponse>("v2/account/login", payload);
+    auto result = co_await this->sendArgonRequest<ChallengeResponseApi>("v2/account/login", payload);
+
+    co_return result.map([](auto&& resp) -> ChallengeResponse {
+        return resp;
+    });
 }
 
 struct VerifyPayload {
     uint32_t challenge_id;
     int32_t account_id;
     uint32_t answer;
+    uint64_t secret;
 };
 
-Future<ArgonApiResult<VerifyResponse>> Client::sendVerify(uint32_t challengeId, uint32_t answer) {
-    VerifyPayload payload { challengeId, m_account.accountId, answer };
+Future<ArgonApiResult<VerifyResponse>> Client::sendVerify(uint32_t challengeId, uint32_t answer, uint64_t secret) {
+    VerifyPayload payload { challengeId, m_account.accountId, answer, secret };
 
     co_return co_await this->sendArgonRequest<VerifyResponse>("v2/account/login/verify", payload);
 }

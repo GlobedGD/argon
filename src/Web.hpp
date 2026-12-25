@@ -103,7 +103,7 @@ struct Client {
     Client& operator=(Client&&) noexcept = default;
 
     Future<ArgonApiResult<ChallengeResponse>> sendLogin(std::span<const ChallengeType> supported);
-    Future<ArgonApiResult<VerifyResponse>> sendVerify(uint32_t challengeId, uint32_t answer);
+    Future<ArgonApiResult<VerifyResponse>> sendVerify(uint32_t challengeId, uint32_t answer, uint64_t secret);
     Future<ArgonApiResult<RefreshResponse>> sendRefresh();
     Future<ArgonApiResult<WebTokenResponse>> sendGenerateWebToken();
 

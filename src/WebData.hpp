@@ -29,11 +29,23 @@ inline std::string_view format_as(ChallengeType type) {
     }
 }
 
+struct ChallengeResponseApi {
+    ChallengeType type;
+    int32_t resource_id;
+    uint32_t challenge_id;
+    uint32_t secret; // challenge_value
+    uint64_t s_secret; // secret
+};
+
 struct ChallengeResponse {
     ChallengeType type;
     int32_t resource_id;
     uint32_t challenge_id;
-    uint32_t secret;
+    uint32_t challenge_value;
+    uint64_t secret;
+
+    ChallengeResponse(const ChallengeResponseApi& api) :
+        type(api.type), resource_id(api.resource_id), challenge_id(api.challenge_id), challenge_value(api.secret), secret(api.s_secret) {}
 };
 
 struct VerifyResponse {
