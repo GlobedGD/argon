@@ -158,6 +158,11 @@ private:
             } else {
                 co_return Ok();
             }
+        } else if (response.error()) {
+            // error() aka negative code means the entire http request failed due to some error with libcurl
+            co_return Err(ArgonApiError::custom(fmt::format(
+                "Request failed with code {}: {}", response.code(), response.string().unwrapOrDefault()
+            )));
         } else {
             struct ErrorBody {
                 std::string error;
